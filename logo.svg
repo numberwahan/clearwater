@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 85" fill="none">
+  <!-- ═══════════════════════════════
+       Angelfish silhouette (faces left, tail right)
+       Matches uploaded logo: black, clean, Pterophyllum-style
+  ═══════════════════════════════ -->
+
+  <!-- Dorsal fin — tall sweep upward from back -->
+  <path d="M52 22 C58 14 68 6 80 2 C90 0 92 4 88 10 C84 16 76 20 68 24 C62 28 56 26 52 22Z"
+        fill="black"/>
+
+  <!-- Body — rounded diamond taller than wide -->
+  <path d="M18 44 C22 28 40 14 56 14 C70 14 80 24 82 38 C84 52 76 66 62 74 C48 82 32 78 22 66 C14 58 14 52 18 44Z"
+        fill="black"/>
+
+  <!-- Anal fin — long sweep downward from belly -->
+  <path d="M52 70 C58 76 68 82 80 84 C90 86 92 82 88 76 C84 70 76 66 66 64 C58 62 54 66 52 70Z"
+        fill="black"/>
+
+  <!-- Tail fin — forked, on right side -->
+  <path d="M80 38 L96 26 L98 38 L96 50 L80 50Z" fill="black"/>
+
+  <!-- Left pectoral fin — thin, diagonal -->
+  <path d="M34 50 C28 56 24 64 26 70 C28 74 32 72 36 66 C40 60 40 54 36 50 C35 49 34 49 34 50Z"
+        fill="black"/>
+
+  <!-- Right pectoral fin -->
+  <path d="M56 56 C52 62 50 70 52 74 C54 76 58 74 60 68 C62 62 60 56 57 54 C56 53 56 55 56 56Z"
+        fill="black"/>
+
+  <!-- Eye — white pupil ring inside black -->
+  <circle cx="30" cy="41" r="4.5" fill="white"/>
+  <circle cx="30" cy="41" r="2.5" fill="black"/>
+  <circle cx="28.8" cy="39.8" r="0.9" fill="white"/>
+
+  <!-- ═══════════════════════════════
+       Text: "clear water aquarium"
+       Lowercase rounded geometric, matching original
+  ═══════════════════════════════ -->
+  <text x="112" y="34"
+        font-family="'Futura', 'Century Gothic', 'Gill Sans', 'Trebuchet MS', sans-serif"
+        font-size="27"
+        font-weight="400"
+        letter-spacing="0.5"
+        fill="black">clear water</text>
+  <text x="112" y="68"
+        font-family="'Futura', 'Century Gothic', 'Gill Sans', 'Trebuchet MS', sans-serif"
+        font-size="27"
+        font-weight="400"
+        letter-spacing="0.5"
+        fill="black">aquarium</text>
+</svg>

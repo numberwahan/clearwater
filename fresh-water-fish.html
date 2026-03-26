@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freshwater Fish — Clear Water Aquarium</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .fw-hero {
+      padding: 100px 24px 80px;
+      background: linear-gradient(180deg, #020d1a 0%, #041830 60%, #071e3a 100%);
+      position: relative; overflow: hidden; text-align: center;
+    }
+    .fw-hero canvas { position:absolute;inset:0;width:100%;height:100%;pointer-events:none; }
+    .fw-hero .seaweed-layer { bottom:0; }
+    .fw-hero-content { position:relative;z-index:2;max-width:640px;margin:0 auto; }
+
+    .category-section { padding:80px 24px; background:linear-gradient(180deg,#041526 0%,#05101f 100%); }
+    .category-block { margin-bottom:56px; }
+    .category-header {
+      display:flex; align-items:center; gap:14px;
+      margin-bottom:20px; padding-bottom:16px;
+      border-bottom:1px solid rgba(0,180,216,0.15);
+    }
+    .category-header h2 { font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; }
+    .category-header a {
+      margin-left:auto; font-size:0.8rem; color:var(--cyan); text-decoration:none;
+      font-weight:600; padding:6px 14px; border:1px solid rgba(0,180,216,0.3);
+      border-radius:8px; transition:background 0.2s;
+    }
+    .category-header a:hover { background:rgba(0,180,216,0.1); }
+
+    .species-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fill, minmax(150px,1fr));
+      gap:12px;
+    }
+    .mini-card {
+      background:var(--glass); border:1px solid var(--glass-b); border-radius:14px;
+      overflow:hidden; transition:transform 0.2s,box-shadow 0.2s,border-color 0.2s;
+    }
+    .mini-card:hover {
+      transform:translateY(-4px);
+      box-shadow:0 10px 28px rgba(0,180,216,0.18);
+      border-color:rgba(0,180,216,0.3);
+    }
+    .mini-card img { width:100%; aspect-ratio:1; object-fit:cover; display:block; }
+    .mc-body { padding:10px 12px; }
+    .mc-name { font-size:0.78rem; font-weight:600; line-height:1.3; }
+    .mc-price { font-size:0.72rem; color:var(--teal); margin-top:4px; font-weight:500; }
+
+    .price-note {
+      text-align:center; padding:24px;
+      background:rgba(255,209,102,0.08); border:1px solid rgba(255,209,102,0.2);
+      border-radius:14px; margin-bottom:48px; color:var(--muted); font-size:0.875rem;
+    }
+    .price-note strong { color:var(--gold); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="index.html" class="nav-logo">
+    <img src="logo.png" alt="Clear Water Aquarium" />
+  </a>
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="the-store.html">The Store</a></li>
+    <li><a href="fresh-water-fish.html" class="active">Freshwater Fish</a></li>
+    <li><a href="coral.html">Coral</a></li>
+    <li><a href="drygoods.html">Dry Goods</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="distributors.html">Distributors</a></li>
+    <li><a href="index.html#contact" class="cta">Contact Us</a></li>
+  </ul>
+  <div class="theme-toggle">
+    <label class="toggle-switch" title="Toggle light/dark mode">
+      <input type="checkbox" id="theme-toggle-input" />
+      <div class="toggle-track"></div>
+      <div class="toggle-knob"></div>
+      <span class="toggle-icon-moon">🌙</span>
+      <span class="toggle-icon-sun">☀️</span>
+    </label>
+  </div>
+  <button class="nav-hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="nav-mobile">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="the-store.html">The Store</a>
+  <a href="fresh-water-fish.html">Freshwater Fish</a>
+  <a href="coral.html">Coral</a>
+  <a href="drygoods.html">Dry Goods</a>
+  <a href="projects.html">Projects</a>
+  <a href="distributors.html">Distributors</a>
+  <a href="index.html#contact" class="cta">Contact Us</a>
+</div>
+
+<div class="hours-strip" style="margin-top:68px;">
+  <span class="hs-label">🕐 Store Hours</span>
+  <span class="hs-sep">|</span>
+  <span><span class="hs-day">Mon–Thu</span>&nbsp;10am – 5pm</span>
+  <span class="hs-sep">|</span>
+  <span><span class="hs-day">Fri–Sun</span>&nbsp;9am – 7pm</span>
+  <span class="hs-sep">|</span>
+  <span class="hs-phone"><a href="tel:4082178069">📞 408.217.8069</a></span>
+</div>
+
+<!-- HERO -->
+<div class="fw-hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="light-rays">
+    <div class="ray"></div><div class="ray"></div><div class="ray"></div>
+    <div class="ray"></div><div class="ray"></div>
+  </div>
+  <div class="seaweed-layer"></div>
+  <div class="fw-hero-content">
+    <div class="hero-badge">Handpicked Every Tuesday</div>
+    <h1 class="hero-title" style="font-size:clamp(2rem,6vw,4rem)">
+      Freshwater <span class="accent">Fish</span>
+    </h1>
+    <p class="hero-sub">
+      Over 34 dedicated freshwater tanks. New arrivals every Tuesday &amp; Wednesday.
+      All prices are approximate and vary by size and sourcing cost.
+    </p>
+    <div class="hero-actions">
+      <a href="#cichlids" class="btn btn-primary">Browse Categories</a>
+      <a href="index.html#contact" class="btn btn-secondary">Call the Store</a>
+    </div>
+  </div>
+</div>
+
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 30 Q180 0 360 30 Q540 60 720 30 Q900 0 1080 30 Q1260 60 1440 30 L1440 60 L0 60Z" fill="#041526"/>
+  </svg>
+</div>
+
+<!-- CATEGORIES -->
+<section class="category-section">
+  <div class="container">
+
+    <div class="price-note fade-in">
+      <strong>Note:</strong> All prices are approximates and vary based on size and our current cost to source the item.
+      For exact availability and pricing, call us at <strong><a href="tel:4082178069" style="color:var(--gold)">408.217.8069</a></strong>.
+    </div>
+
+    <!-- Quick Jump -->
+    <div class="fade-in" style="margin-bottom:48px">
+      <div class="section-label">Categories</div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
+        <a href="freshwater-cichlids.html" class="btn btn-secondary btn-sm">Cichlids</a>
+        <a href="freshwater-betta.html" class="btn btn-secondary btn-sm">Bettas</a>
+        <a href="freshwater-goldfish.html" class="btn btn-secondary btn-sm">Goldfish & Koi</a>
+        <a href="freshwater-angelfish.html" class="btn btn-secondary btn-sm">Angelfish</a>
+        <a href="freshwater-livebearers-guppy-molly-platy.html" class="btn btn-secondary btn-sm">Livebearers</a>
+        <a href="freshwater-catfish.html" class="btn btn-secondary btn-sm">Catfish & Corydoras</a>
+        <a href="freshwater-pleco.html" class="btn btn-secondary btn-sm">Plecos</a>
+        <a href="freshwater-barb-fish.html" class="btn btn-secondary btn-sm">Barbs</a>
+        <a href="freshwater-rainbowfish.html" class="btn btn-secondary btn-sm">Rainbowfish</a>
+        <a href="freshwater-killifish.html" class="btn btn-secondary btn-sm">Killifish</a>
+        <a href="freshwater-gobies.html" class="btn btn-secondary btn-sm">Gobies</a>
+        <a href="freshwater-pufferfish.html" class="btn btn-secondary btn-sm">Pufferfish</a>
+        <a href="freshwater-monster-fish.html" class="btn btn-secondary btn-sm">Monster Fish</a>
+        <a href="freshwater-snails.html" class="btn btn-secondary btn-sm">Snails</a>
+        <a href="misc-freshwater-algae-eaters.html" class="btn btn-secondary btn-sm">Algae Eaters</a>
+      </div>
+    </div>
+
+    
+    <div class="category-block fade-in" id="cichlids">
+      <div class="category-header">
+        <h2>Cichlids</h2>
+        <a href="freshwater-cichlids.html">View Full List →</a>
+      </div>
+      <div class="species-grid">
+        <div class="mini-card"><img src="images/c60676_7d65a6822f784c4694f64e881f74d947~mv2.jpg.jpg" alt="Lamprologus ocellatus" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Lamprologus ocellatus</div><div class="mc-price">$20.00</div></div></div><div class="mini-card"><img src="images/c60676_4880ac46fe31485198d9fecf3496734f~mv2.jpg.jpg" alt="Neolamprologus brevis" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Neolamprologus brevis</div><div class="mc-price">$15.00</div></div></div><div class="mini-card"><img src="images/c60676_f7ad2d3a110a45b7ba65831ec7a15505~mv2.jpg.jpg" alt="Lamprologus multifasciatus" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Lamprologus multifasciatus</div><div class="mc-price">$20.00</div></div></div><div class="mini-card"><img src="images/c60676_0bad616a6ce544359769df4c2d3c9a38~mv2.jpg.jpg" alt="Lamprologus brichardi" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Lamprologus brichardi</div><div class="mc-price">$15.00</div></div></div><div class="mini-card"><img src="images/c60676_90aceef960544dddbbf0d4ca18c564ab~mv2.jpg.jpg" alt="Lamp. tretocephalus" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Lamp. tretocephalus</div><div class="mc-price">$15.00</div></div></div><div class="mini-card"><img src="images/c60676_2716140434de401fbe338caccb02123b~mv2.jpg.jpg" alt="Assorted Discus" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Assorted Discus</div><div class="mc-price">$80.00</div></div></div>
+      </div>
+    </div>
+
+    <div class="category-block fade-in" id="bettas">
+      <div class="category-header">
+        <h2>Bettas</h2>
+        <a href="freshwater-betta.html">View Full List →</a>
+      </div>
+      <div class="species-grid">
+        <div class="mini-card"><img src="images/c60676_5b4f89634e9143109de639167315c0bb~mv2.jpg.jpg" alt="Koi Betta" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Koi Betta</div><div class="mc-price">$25.00</div></div></div><div class="mini-card"><img src="images/c60676_4d3119b550dd444e99bc9514a51723eb~mv2.jpg.jpg" alt="Halfmoon Betta" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Halfmoon Betta</div><div class="mc-price">$12.00</div></div></div><div class="mini-card"><img src="images/c60676_38e991e6d5f74f3ea23ea0d0e86b68ae~mv2.jpg.jpg" alt="Crowntail Betta" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Crowntail Betta</div><div class="mc-price">$10.00</div></div></div>
+      </div>
+    </div>
+
+    <div class="category-block fade-in" id="goldfish">
+      <div class="category-header">
+        <h2>Goldfish & Koi</h2>
+        <a href="freshwater-goldfish.html">View Full List →</a>
+      </div>
+      <div class="species-grid">
+        <div class="mini-card"><img src="images/c60676_4a75e94413814ae9ad0ab9469be07b86~mv2.jpg.jpg" alt="Oranda Goldfish" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Oranda Goldfish</div><div class="mc-price">$15.00</div></div></div><div class="mini-card"><img src="images/c60676_6ef88f75d93a496fade72003da953fbe~mv2.jpg.jpg" alt="Ryukin Goldfish" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Ryukin Goldfish</div><div class="mc-price">$35.00</div></div></div><div class="mini-card"><img src="images/c60676_380d40b528f64bfaa634d084016acbc9~mv2.jpg.jpg" alt="Shubunkin Goldfish" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Shubunkin Goldfish</div><div class="mc-price">$12.00</div></div></div><div class="mini-card"><img src="images/c60676_895e8150f2b94dd2ac293f4d3c4d3b69~mv2.jpg.jpg" alt="Ranchu Goldfish" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Ranchu Goldfish</div><div class="mc-price">$15.00</div></div></div><div class="mini-card"><img src="images/c60676_5c62f29e1ee84d8daadad4550ca5d714~mv2.jpg.jpg" alt="Fantail Goldfish" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Fantail Goldfish</div><div class="mc-price">$10.00</div></div></div>
+      </div>
+    </div>
+
+    <div class="category-block fade-in" id="angelfish">
+      <div class="category-header">
+        <h2>Angelfish</h2>
+        <a href="freshwater-angelfish.html">View Full List →</a>
+      </div>
+      <div class="species-grid">
+        <div class="mini-card"><img src="images/c60676_4f4806ac92344c31a06c11cabc539973~mv2.jpg.jpg" alt="Pinoy Angelfish" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Pinoy Angelfish</div><div class="mc-price">$15.00</div></div></div><div class="mini-card"><img src="images/c60676_9779e6b0381a4d64b0ae0bc6cdd89b70~mv2.jpg.jpg" alt="Zebra Angelfish" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Zebra Angelfish</div><div class="mc-price">$15.00</div></div></div><div class="mini-card"><img src="images/c60676_f35f1d3950c145d2bf98ef362b980fe2~mv2.jpg.jpg" alt="Peruvian Blue Angelfish" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Peruvian Blue Angelfish</div><div class="mc-price">$15.00</div></div></div><div class="mini-card"><img src="images/c60676_0106e8a7183343d3888d800b84b7da12~mv2.jpg.jpg" alt="Platinum Angelfish" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Platinum Angelfish</div><div class="mc-price">$15.00</div></div></div><div class="mini-card"><img src="images/c60676_9ca998ea251a4c4c96ca85f4f52d3213~mv2.jpg.jpg" alt="Koi Angelfish" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Koi Angelfish</div><div class="mc-price">$15.00</div></div></div><div class="mini-card"><img src="images/c60676_1ae33dd1cc604d9593c18128a3ecf7dc~mv2.jpg.jpg" alt="Blue Marble Angelfish" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Blue Marble Angelfish</div><div class="mc-price">$15.00</div></div></div>
+      </div>
+    </div>
+
+    <div class="category-block fade-in" id="livebearers">
+      <div class="category-header">
+        <h2>Livebearers</h2>
+        <a href="freshwater-livebearers-guppy-molly-platy.html">View Full List →</a>
+      </div>
+      <div class="species-grid">
+        <div class="mini-card"><img src="images/c60676_f45beb7cfbb7431784b49c7676f0a00b~mv2.jpg.jpg" alt="Assorted Platy Fish" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Assorted Platy Fish</div><div class="mc-price">$5.00</div></div></div><div class="mini-card"><img src="images/c60676_6f1952bd418248c99ccbf8b4c12e5308~mv2.jpg.jpg" alt="Golden Jet Endler Guppy" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Golden Jet Endler Guppy</div><div class="mc-price">$9.00</div></div></div><div class="mini-card"><img src="images/c60676_56955f48ff214ffab9cf6c3091e67642~mv2.jpg.jpg" alt="Yellow Tiger Endler Guppy" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Yellow Tiger Endler Guppy</div><div class="mc-price">$9.00</div></div></div><div class="mini-card"><img src="images/c60676_0d43b330efd34b6587c635c273077a73~mv2.jpg.jpg" alt="Santa Maria Endler Guppy" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Santa Maria Endler Guppy</div><div class="mc-price">$9.00</div></div></div><div class="mini-card"><img src="images/c60676_0f8db6b4d75e424cab781a4c76744b43~mv2.jpg.jpg" alt="Blue Star Endler Guppy" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Blue Star Endler Guppy</div><div class="mc-price">$9.00</div></div></div><div class="mini-card"><img src="images/c60676_ec3be83c8c764bcd93f7bf896ca24fd6~mv2.jpg.jpg" alt="Black Bar Endler Guppy" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Black Bar Endler Guppy</div><div class="mc-price">$9.00</div></div></div>
+      </div>
+    </div>
+
+    <div class="category-block fade-in" id="catfish">
+      <div class="category-header">
+        <h2>Catfish & Corydoras</h2>
+        <a href="freshwater-catfish.html">View Full List →</a>
+      </div>
+      <div class="species-grid">
+        <div class="mini-card"><img src="images/c60676_1ac2cca27ffd4a4ba5abc7aea7a9084b~mv2.jpg.jpg" alt="Spotted Raphael Catfish" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Spotted Raphael Catfish</div><div class="mc-price">$10.00</div></div></div><div class="mini-card"><img src="images/c60676_9a019875f7cd406fad8cb494217bbf68~mv2.jpg.jpg" alt="Striped Raphael Catfish" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Striped Raphael Catfish</div><div class="mc-price">$10.00</div></div></div><div class="mini-card"><img src="images/c60676_0ea06d37c69c4c5297578eb46f9ac2d1~mv2.jpg.jpg" alt="Megalodoras irwini Catfish" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Megalodoras irwini Catfish</div><div class="mc-price">$90.00</div></div></div><div class="mini-card"><img src="images/c60676_42411d4f466a42d885a80224385d24ef~mv2.jpg.jpg" alt="Red Lizard Catfish" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Red Lizard Catfish</div><div class="mc-price">$35.00</div></div></div><div class="mini-card"><img src="images/c60676_ed151c580d704c8693d054dab4085b37~mv2.jpg.jpg" alt="Farlowella "Twig" Catfish" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Farlowella "Twig" Catfish</div><div class="mc-price">$18.00</div></div></div><div class="mini-card"><img src="images/c60676_a9630f3d0ced4c2bbc04c9c4a7fa205c~mv2.jpg.jpg" alt="Royal Farlowella Catfish" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Royal Farlowella Catfish</div><div class="mc-price">$40.00</div></div></div>
+      </div>
+    </div>
+
+    <div class="category-block fade-in" id="plecos">
+      <div class="category-header">
+        <h2>Plecos</h2>
+        <a href="freshwater-pleco.html">View Full List →</a>
+      </div>
+      <div class="species-grid">
+        <div class="mini-card"><img src="images/c60676_9655863c4dc143ba99855e20b348bb18~mv2.jpg.jpg" alt="Leopard Sailfin Pleco" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Leopard Sailfin Pleco</div><div class="mc-price">$15.00</div></div></div><div class="mini-card"><img src="images/c60676_335ebfc9ce0b4a43bc000fa97483b36c~mv2.jpg.jpg" alt="Albino Sailfin Pleco" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Albino Sailfin Pleco</div><div class="mc-price">$30.00</div></div></div><div class="mini-card"><img src="images/c60676_7f77d5835e7d43b3ab6b2aceac920a7b~mv2.jpg.jpg" alt="Common Pleco" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Common Pleco</div><div class="mc-price">$10.00</div></div></div><div class="mini-card"><img src="images/c60676_931c69de7fdf456aad09b7912fa6407d~mv2.jpg.jpg" alt="Clown Pleco" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Clown Pleco</div><div class="mc-price">$10.00</div></div></div><div class="mini-card"><img src="images/c60676_38ac9741b54f4370bfccf37ad5d8fb0e~mv2.jpg.jpg" alt="Mango Pleco" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Mango Pleco</div><div class="mc-price">$75.00</div></div></div><div class="mini-card"><img src="images/c60676_289677c618eb49369e85773b34a929fe~mv2.jpg.jpg" alt="Rubber Lip Pleco" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Rubber Lip Pleco</div><div class="mc-price">$10.00</div></div></div>
+      </div>
+    </div>
+
+    <div class="category-block fade-in" id="barbs">
+      <div class="category-header">
+        <h2>Barbs</h2>
+        <a href="freshwater-barb-fish.html">View Full List →</a>
+      </div>
+      <div class="species-grid">
+        <div class="mini-card"><img src="images/c60676_e2065e9fe6b9477aaf67e2f31b874086~mv2.jpg.jpg" alt="Melon Barb" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Melon Barb</div><div class="mc-price">$18.00</div></div></div><div class="mini-card"><img src="images/c60676_4cecff9e1ee242ea801f33475c9e3d98~mv2.jpg.jpg" alt="Rosy Barb" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Rosy Barb</div><div class="mc-price">$5.00</div></div></div><div class="mini-card"><img src="images/c60676_f1f9e0b52f004fdfadf06e8187f96578~mv2.jpg.jpg" alt="Striped Barb" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Striped Barb</div><div class="mc-price">$10.00</div></div></div><div class="mini-card"><img src="images/c60676_a28206c9cdf94a6c9b60a621a459be4b~mv2.jpg.jpg" alt="Red Tail Shark" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Red Tail Shark</div><div class="mc-price">$10.00</div></div></div><div class="mini-card"><img src="images/c60676_a87ee28f19c340df981a4762da59e8e5~mv2.jpg.jpg" alt="Albino Rainbow Shark" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Albino Rainbow Shark</div><div class="mc-price">$18.00</div></div></div><div class="mini-card"><img src="images/c60676_69c65beeb4784d2486c0e7afe5ae6f98~mv2.jpg.jpg" alt="Rainbow Shark" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Rainbow Shark</div><div class="mc-price">$15.00</div></div></div>
+      </div>
+    </div>
+
+    <div class="category-block fade-in" id="rainbowfish">
+      <div class="category-header">
+        <h2>Rainbowfish</h2>
+        <a href="freshwater-rainbowfish.html">View Full List →</a>
+      </div>
+      <div class="species-grid">
+        <div class="mini-card"><img src="images/c60676_09c09906fd1e4e4c93938d3b46b223d9~mv2.jpg.jpg" alt="Turquoise Rainbowfish" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Turquoise Rainbowfish</div><div class="mc-price">$18.00</div></div></div><div class="mini-card"><img src="images/c60676_a791215ede124e249063e81ab08c36d8~mv2.jpg.jpg" alt="Parkinson's Rainbowfish" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Parkinson's Rainbowfish</div><div class="mc-price">$18.00</div></div></div><div class="mini-card"><img src="images/c60676_4ef2973dcca34c75b76089c17ef6853f~mv2.jpg.jpg" alt="Forktail / Furcata Rainbow (Popondetta furcata)" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Forktail / Furcata Rainbow (Popondetta furcata)</div><div class="mc-price">$8.00</div></div></div><div class="mini-card"><img src="images/c60676_e0ace5cee8944af3acd285e1958f8021~mv2.jpg.jpg" alt="Celebes Rainbow (Marosatherina ladigesi)" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Celebes Rainbow (Marosatherina ladigesi)</div><div class="mc-price">$7.00</div></div></div><div class="mini-card"><img src="images/c60676_2696439174534bfaa171b404d8755412~mv2.jpg.jpg" alt="New Guinea Red Rainbow (Glossolepis incisus)" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">New Guinea Red Rainbow (Glossolepis incisus)</div><div class="mc-price">$12.00</div></div></div><div class="mini-card"><img src="images/c60676_fc7995d951ee4ce586e5c2484671284f~mv2.jpg.jpg" alt="Red Neon Rainbow (Pseudomugil cf.paskai)" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Red Neon Rainbow (Pseudomugil cf.paskai)</div><div class="mc-price">$10.00</div></div></div>
+      </div>
+    </div>
+
+    <div class="category-block fade-in" id="killifish">
+      <div class="category-header">
+        <h2>Killifish</h2>
+        <a href="freshwater-killifish.html">View Full List →</a>
+      </div>
+      <div class="species-grid">
+        <div class="mini-card"><img src="images/c60676_b2e0c8ae009446919a4872285c67d547~mv2.jpg.jpg" alt="Gardneri Killifish" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Gardneri Killifish</div><div class="mc-price">$18.00</div></div></div><div class="mini-card"><img src="images/c60676_a2c33d2f33a64ea2a3b41daea973aedc~mv2.jpg.jpg" alt="Nothobranchius eggersi Killifish" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Nothobranchius eggersi Killifish</div><div class="mc-price">$18.00</div></div></div><div class="mini-card"><img src="images/c60676_4aa4104828454c7e8295c5dec039483a~mv2.jpg.jpg" alt="Golden Wonder Killifish" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Golden Wonder Killifish</div><div class="mc-price">$10.00</div></div></div><div class="mini-card"><img src="images/c60676_402ad51985f6420ba376393f4ee624ad~mv2.jpg.jpg" alt="Nothobranchius guentheri Killifish" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Nothobranchius guentheri Killifish</div><div class="mc-price">$18.00</div></div></div><div class="mini-card"><img src="images/c60676_48a7fce9038f43499614c5ec3f510c54~mv2.jpg.jpg" alt="Nothobranchius rachovii Killifish" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Nothobranchius rachovii Killifish</div><div class="mc-price">$18.00</div></div></div><div class="mini-card"><img src="images/c60676_c55f98d488c14249ae59ef700c89a93b~mv2.jpg.jpg" alt="Rocket Killifish AKA Clown Killifish" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Rocket Killifish AKA Clown Killifish</div><div class="mc-price">$8.00</div></div></div>
+      </div>
+    </div>
+
+    <div class="category-block fade-in" id="gobies">
+      <div class="category-header">
+        <h2>Gobies</h2>
+        <a href="freshwater-gobies.html">View Full List →</a>
+      </div>
+      <div class="species-grid">
+        <div class="mini-card"><img src="images/c60676_7e5f731bde02441d91bee14314792ecf~mv2.jpg.jpg" alt="Cobalt Blue Goby" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Cobalt Blue Goby</div><div class="mc-price">$15.00</div></div></div><div class="mini-card"><img src="images/c60676_c6c37cdef598424d89ea8bff340c1deb~mv2.jpg.jpg" alt="Neon Blue Goby" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Neon Blue Goby</div><div class="mc-price">$15.00</div></div></div><div class="mini-card"><img src="images/c60676_cce9f60bce6546c89b07836ce6a1029b~mv2.jpg.jpg" alt="Red Rainbow Sumatran Goby (Stiphodon cf. ornatus)" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Red Rainbow Sumatran Goby (Stiphodon cf. ornatus)</div><div class="mc-price">$15.00</div></div></div>
+      </div>
+    </div>
+
+    <div class="category-block fade-in" id="pufferfish">
+      <div class="category-header">
+        <h2>Pufferfish</h2>
+        <a href="freshwater-pufferfish.html">View Full List →</a>
+      </div>
+      <div class="species-grid">
+        <div class="mini-card"><img src="images/c60676_bc33ff54a1ed49769c9b2105777a701e~mv2.jpg.jpg" alt="Dragon Humpback Puffer" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Dragon Humpback Puffer</div><div class="mc-price">$50.00</div></div></div><div class="mini-card"><img src="images/c60676_737c03d7794b45ac83ff8c5d6faf3926~mv2.jpg.jpg" alt="Fahaka Puffer" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Fahaka Puffer</div><div class="mc-price">$50.00</div></div></div><div class="mini-card"><img src="images/c60676_c37582e51472494888c2063007b50e68~mv2.jpg.jpg" alt="Mbu Puffer" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Mbu Puffer</div><div class="mc-price">$280.00</div></div></div><div class="mini-card"><img src="images/c60676_fff3ed0482bb4f738783514074f9f396~mv2.jpg.jpg" alt="Dwarf Pea Puffer" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Dwarf Pea Puffer</div><div class="mc-price">$8.00</div></div></div><div class="mini-card"><img src="images/c60676_bf42a326fd1d42f3947f100341da7f3c~mv2.jpg.jpg" alt="Dwarf Pea Puffer (Carinotetraodon travancoricus)" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Dwarf Pea Puffer (Carinotetraodon travancoricus)</div><div class="mc-price">$8.00</div></div></div>
+      </div>
+    </div>
+
+    <div class="category-block fade-in" id="monster">
+      <div class="category-header">
+        <h2>Monster Fish</h2>
+        <a href="freshwater-monster-fish.html">View Full List →</a>
+      </div>
+      <div class="species-grid">
+        <div class="mini-card"><img src="images/c60676_9e45dd2ecd994244979920e497d908a2~mv2.jpg.jpg" alt="Delhezi Bichirs" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Delhezi Bichirs</div><div class="mc-price">$45.00</div></div></div><div class="mini-card"><img src="images/c60676_89a62ff4911a4b87840af3e679d0a4a4~mv2.jpg.jpg" alt="Senegal Bichir" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Senegal Bichir</div><div class="mc-price">$25.00</div></div></div><div class="mini-card"><img src="images/c60676_663b2a05fa8a41ffbcc2645b7bda0127~mv2.jpg.jpg" alt="Albino Senegal Bichir" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Albino Senegal Bichir</div><div class="mc-price">$35.00</div></div></div><div class="mini-card"><img src="images/c60676_40031e3b92fa41deb8f73c32d90c0780~mv2.jpg.jpg" alt="Ornate Bichir" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Ornate Bichir</div><div class="mc-price">$155.00</div></div></div><div class="mini-card"><img src="images/c60676_675ef37980c84f189c813115010aeca9~mv2.jpeg.jpg" alt="Endlicheri Bichir" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Endlicheri Bichir</div><div class="mc-price">$100.00</div></div></div><div class="mini-card"><img src="images/c60676_20dd0ce6ee464deba974d11efd196766~mv2.jpg.jpg" alt="Black Ghost Knifefish (Apteronotus albifrons)" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Black Ghost Knifefish (Apteronotus albifrons)</div><div class="mc-price">$20.00</div></div></div>
+      </div>
+    </div>
+
+    <div class="category-block fade-in" id="snails">
+      <div class="category-header">
+        <h2>Snails</h2>
+        <a href="freshwater-snails.html">View Full List →</a>
+      </div>
+      <div class="species-grid">
+        <div class="mini-card"><img src="images/c60676_4e9f42b27ad34b189d23d3a304d1a08d~mv2.jpg.jpg" alt="Japanese Trapdoor Snail" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Japanese Trapdoor Snail</div><div class="mc-price">$6.00</div></div></div><div class="mini-card"><img src="images/c60676_9c5060e6f6b245e6807000634ae77aa0~mv2.jpg.jpg" alt="Thorn Nerite Snail" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Thorn Nerite Snail</div><div class="mc-price">$6.00</div></div></div><div class="mini-card"><img src="images/c60676_d2d95da335ad4cdcac31485c81f8c581~mv2.jpg.jpg" alt="King Koopa Nerite Snail" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">King Koopa Nerite Snail</div><div class="mc-price">$7.00</div></div></div><div class="mini-card"><img src="images/c60676_3a3351edc9c04c1bacc5c1539fa2e64a~mv2.jpg.jpg" alt="Red Racer Nerite Snail" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Red Racer Nerite Snail</div><div class="mc-price">$9.00</div></div></div><div class="mini-card"><img src="images/c60676_53eb0b4de5a44c58a7484f1b7abac3fe~mv2.jpg.jpg" alt="Nerite Snail" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Nerite Snail</div><div class="mc-price">$6.00</div></div></div><div class="mini-card"><img src="images/c60676_1b2cd1906ad74b3a8c10a8168d114bf0~mv2.jpg.jpg" alt="Rabbit Snail" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Rabbit Snail</div><div class="mc-price">$15.00</div></div></div>
+      </div>
+    </div>
+
+    <div class="category-block fade-in" id="algae">
+      <div class="category-header">
+        <h2>Algae Eaters</h2>
+        <a href="misc-freshwater-algae-eaters.html">View Full List →</a>
+      </div>
+      <div class="species-grid">
+        <div class="mini-card"><img src="images/c60676_2c2d65807907468ba4f3bb13569dc577~mv2.jpg.jpg" alt="Garra Rufa Catfish" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Garra Rufa Catfish</div><div class="mc-price">$6.00</div></div></div><div class="mini-card"><img src="images/c60676_3c73c292ed004a59ac6de6466bdebc3c~mv2.jpg.jpg" alt="High Fin Shark" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">High Fin Shark</div><div class="mc-price">$65.00</div></div></div><div class="mini-card"><img src="images/c60676_87571669990c427d997ad59b434c90ed~mv2.jpg.jpg" alt="Panda Garra - Garra flavatra" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Panda Garra - Garra flavatra</div><div class="mc-price">$8.00</div></div></div><div class="mini-card"><img src="images/c60676_827a75c2c76641ed8cb4287adab3a3b6~mv2.jpg.jpg" alt="Amazon Otocinclus (Otocinclus cf. macrospilus)" loading="lazy" onerror="this.style.display='none'"/><div class="mc-body"><div class="mc-name">Amazon Otocinclus (Otocinclus cf. macrospilus)</div><div class="mc-price">$5.00</div></div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Saltwater notice -->
+<section style="padding:0 24px 80px;max-width:1200px;margin:0 auto;">
+  <div class="saltwater-banner fade-in">
+    <div class="saltwater-banner-text">
+      <div class="tag">Also in stock</div>
+      <h2>Looking for Saltwater?</h2>
+      <p>Our saltwater selection changes weekly with direct imports. Call us for an up-to-date inventory of saltwater fish, coral, and invertebrates.</p>
+    </div>
+    <div class="saltwater-banner-action">
+      <a href="tel:4082178069" class="phone-badge">
+        <div class="phone-icon">📞</div>
+        <div class="phone-info">
+          <div class="phone-label">Saltwater Inventory Line</div>
+          <div class="phone-number">408.217.8069</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Clear Water Aquarium · 1080 Saratoga Ave. Ste 11, San Jose CA 95129 ·
+    <a href="tel:4082178069">408.217.8069</a>
+  </p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clear Water Aquarium — San Jose, CA</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     NAV
+══════════════════════════════════ -->
+<nav id="main-nav">
+  <a href="index.html" class="nav-logo">
+    <img src="logo.png" alt="Clear Water Aquarium" />
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="the-store.html">The Store</a></li>
+    <li><a href="fresh-water-fish.html">Freshwater Fish</a></li>
+    <li><a href="coral.html">Coral</a></li>
+    <li><a href="drygoods.html">Dry Goods</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="distributors.html">Distributors</a></li>
+    <li><a href="#contact" class="cta">Contact Us</a></li>
+  </ul>
+
+  <!-- Dark / Light toggle -->
+  <div class="theme-toggle">
+    <label class="toggle-switch" title="Toggle light/dark mode">
+      <input type="checkbox" id="theme-toggle-input" />
+      <div class="toggle-track"></div>
+      <div class="toggle-knob"></div>
+      <span class="toggle-icon-moon">🌙</span>
+      <span class="toggle-icon-sun">☀️</span>
+    </label>
+  </div>
+
+  <button class="nav-hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="nav-mobile">
+  <a href="about.html">About</a>
+  <a href="the-store.html">The Store</a>
+  <a href="fresh-water-fish.html">Freshwater Fish</a>
+  <a href="coral.html">Coral</a>
+  <a href="drygoods.html">Dry Goods</a>
+  <a href="projects.html">Projects</a>
+  <a href="distributors.html">Distributors</a>
+  <a href="#contact" class="cta">Contact Us</a>
+</div>
+
+<!-- ══════════════════════════════════
+     HOURS STRIP  (near top)
+══════════════════════════════════ -->
+<div class="hours-strip" style="margin-top:68px;">
+  <span class="hs-label">🕐 Store Hours</span>
+  <span class="hs-sep">|</span>
+  <span><span class="hs-day">Mon–Thu</span> &nbsp;10am – 5pm</span>
+  <span class="hs-sep">|</span>
+  <span><span class="hs-day">Fri–Sun</span> &nbsp;9am – 7pm</span>
+  <span class="hs-sep">|</span>
+  <span class="hs-phone"><a href="tel:4082178069">408.217.8069</a></span>
+  <span class="hs-sep">|</span>
+  <span>1080 Saratoga Ave. Ste 11, San Jose CA</span>
+</div>
+
+<!-- ══════════════════════════════════
+     HERO
+══════════════════════════════════ -->
+<section class="hero" id="home">
+  <canvas id="hero-canvas"></canvas>
+  <div class="light-rays">
+    <div class="ray"></div><div class="ray"></div><div class="ray"></div>
+    <div class="ray"></div><div class="ray"></div>
+  </div>
+  <div class="seaweed-layer"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">Now Open · San Jose, CA</div>
+    <h1 class="hero-title">
+      Welcome to<br>
+      <span class="accent">Clear Water</span> <span class="accent2">Aquarium!</span>
+    </h1>
+    <p class="hero-sub">
+      Freshwater fish, saltwater reef, live coral, live plants &amp; dry goods —
+      all handpicked with care by aquarium fanatics.
+    </p>
+    <div class="hero-actions">
+      <a href="fresh-water-fish.html" class="btn btn-primary">Browse Freshwater Fish</a>
+      <a href="#contact" class="btn btn-secondary">Find Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- wave -->
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 30 Q180 0 360 30 Q540 60 720 30 Q900 0 1080 30 Q1260 60 1440 30 L1440 60 L0 60Z" fill="#041526"/>
+  </svg>
+</div>
+
+<!-- ══════════════════════════════════
+     FRESHWATER FISH HUB
+══════════════════════════════════ -->
+<section class="freshwater-section" id="freshwater">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-label">Easy Access</div>
+      <h2 class="section-title">Freshwater Fish</h2>
+      <p class="section-sub">Browse our full selection of freshwater species — always fresh, always handpicked every Tuesday.</p>
+    </div>
+
+    <div class="freshwater-grid stagger-children">
+
+      <!-- VIEW ALL — first in list -->
+      <a href="fresh-water-fish.html" class="fish-card" style="border-color:rgba(0,180,216,0.5);background:rgba(0,180,216,0.1)">
+        <div style="width:72px;height:72px;border-radius:12px;background:rgba(0,180,216,0.15);display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:700;color:var(--cyan);">ALL</div>
+        <div class="fish-card-name">View All</div>
+      </a>
+
+      <a href="freshwater-cichlids.html" class="fish-card">
+        <img class="fish-card-icon" src="https://static.wixstatic.com/media/c60676_7d65a6822f784c4694f64e881f74d947~mv2.jpg/v1/fill/w_225,h_225,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/c60676_7d65a6822f784c4694f64e881f74d947~mv2.jpg" alt="Cichlids" loading="lazy" />
+        <div class="fish-card-name">Cichlids</div>
+      </a>
+
+      <a href="freshwater-betta.html" class="fish-card">
+        <img class="fish-card-icon" src="https://static.wixstatic.com/media/c60676_5b4f89634e9143109de639167315c0bb~mv2.jpg/v1/fill/w_225,h_225,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/c60676_5b4f89634e9143109de639167315c0bb~mv2.jpg" alt="Bettas" loading="lazy" />
+        <div class="fish-card-name">Bettas</div>
+      </a>
+
+      <a href="freshwater-goldfish.html" class="fish-card">
+        <img class="fish-card-icon" src="https://static.wixstatic.com/media/c60676_4a75e94413814ae9ad0ab9469be07b86~mv2.jpg/v1/fill/w_225,h_225,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/c60676_4a75e94413814ae9ad0ab9469be07b86~mv2.jpg" alt="Goldfish" loading="lazy" />
+        <div class="fish-card-name">Goldfish</div>
+      </a>
+
+      <a href="freshwater-angelfish.html" class="fish-card">
+        <img class="fish-card-icon" src="https://static.wixstatic.com/media/c60676_4f4806ac92344c31a06c11cabc539973~mv2.jpg/v1/fill/w_225,h_225,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/c60676_4f4806ac92344c31a06c11cabc539973~mv2.jpg" alt="Angelfish" loading="lazy" />
+        <div class="fish-card-name">Angelfish</div>
+      </a>
+
+      <a href="freshwater-barb-fish.html" class="fish-card">
+        <img class="fish-card-icon" src="https://static.wixstatic.com/media/c60676_e2065e9fe6b9477aaf67e2f31b874086~mv2.jpg/v1/fill/w_225,h_225,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/c60676_e2065e9fe6b9477aaf67e2f31b874086~mv2.jpg" alt="Barbs" loading="lazy" />
+        <div class="fish-card-name">Barbs</div>
+      </a>
+
+      <a href="freshwater-livebearers-guppy-molly-platy.html" class="fish-card">
+        <img class="fish-card-icon" src="https://static.wixstatic.com/media/c60676_f45beb7cfbb7431784b49c7676f0a00b~mv2.jpg/v1/fill/w_225,h_225,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/c60676_f45beb7cfbb7431784b49c7676f0a00b~mv2.jpg" alt="Livebearers" loading="lazy" />
+        <div class="fish-card-name">Livebearers</div>
+      </a>
+
+      <a href="freshwater-catfish.html" class="fish-card">
+        <img class="fish-card-icon" src="https://static.wixstatic.com/media/c60676_1ac2cca27ffd4a4ba5abc7aea7a9084b~mv2.jpg/v1/fill/w_225,h_225,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/c60676_1ac2cca27ffd4a4ba5abc7aea7a9084b~mv2.jpg" alt="Catfish" loading="lazy" />
+        <div class="fish-card-name">Catfish</div>
+      </a>
+
+      <a href="freshwater-corydora.html" class="fish-card">
+        <img class="fish-card-icon" src="https://static.wixstatic.com/media/c60676_2e01040a60f8406e9c207cd6d48d100b~mv2.jpg/v1/fill/w_225,h_225,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/c60676_2e01040a60f8406e9c207cd6d48d100b~mv2.jpg" alt="Corydoras" loading="lazy" />
+        <div class="fish-card-name">Corydoras</div>
+      </a>
+
+      <a href="freshwater-pleco.html" class="fish-card">
+        <img class="fish-card-icon" src="https://static.wixstatic.com/media/c60676_9655863c4dc143ba99855e20b348bb18~mv2.jpg/v1/fill/w_225,h_225,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/c60676_9655863c4dc143ba99855e20b348bb18~mv2.jpg" alt="Plecos" loading="lazy" />
+        <div class="fish-card-name">Plecos</div>
+      </a>
+
+      <a href="freshwater-gobies.html" class="fish-card">
+        <img class="fish-card-icon" src="https://static.wixstatic.com/media/c60676_7e5f731bde02441d91bee14314792ecf~mv2.jpg/v1/fill/w_225,h_225,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/c60676_7e5f731bde02441d91bee14314792ecf~mv2.jpg" alt="Gobies" loading="lazy" />
+        <div class="fish-card-name">Gobies</div>
+      </a>
+
+      <a href="freshwater-killifish.html" class="fish-card">
+        <img class="fish-card-icon" src="https://static.wixstatic.com/media/c60676_b2e0c8ae009446919a4872285c67d547~mv2.jpg/v1/fill/w_225,h_225,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/c60676_b2e0c8ae009446919a4872285c67d547~mv2.jpg" alt="Killifish" loading="lazy" />
+        <div class="fish-card-name">Killifish</div>
+      </a>
+
+      <a href="freshwater-rainbowfish.html" class="fish-card">
+        <img class="fish-card-icon" src="https://static.wixstatic.com/media/c60676_09c09906fd1e4e4c93938d3b46b223d9~mv2.jpg/v1/fill/w_225,h_225,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/c60676_09c09906fd1e4e4c93938d3b46b223d9~mv2.jpg" alt="Rainbowfish" loading="lazy" />
+        <div class="fish-card-name">Rainbowfish</div>
+      </a>
+
+      <a href="freshwater-pufferfish.html" class="fish-card">
+        <img class="fish-card-icon" src="https://static.wixstatic.com/media/c60676_bc33ff54a1ed49769c9b2105777a701e~mv2.jpg/v1/fill/w_225,h_225,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/c60676_bc33ff54a1ed49769c9b2105777a701e~mv2.jpg" alt="Pufferfish" loading="lazy" />
+        <div class="fish-card-name">Pufferfish</div>
+      </a>
+
+      <a href="freshwater-koi.html" class="fish-card">
+        <img class="fish-card-icon" src="https://static.wixstatic.com/media/c60676_4a75e94413814ae9ad0ab9469be07b86~mv2.jpg/v1/fill/w_225,h_225,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/c60676_4a75e94413814ae9ad0ab9469be07b86~mv2.jpg" alt="Koi" loading="lazy" />
+        <div class="fish-card-name">Koi</div>
+      </a>
+
+      <a href="freshwater-monster-fish.html" class="fish-card">
+        <img class="fish-card-icon" src="https://static.wixstatic.com/media/c60676_9e45dd2ecd994244979920e497d908a2~mv2.jpg/v1/fill/w_225,h_225,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/c60676_9e45dd2ecd994244979920e497d908a2~mv2.jpg" alt="Monster Fish" loading="lazy" />
+        <div class="fish-card-name">Monster Fish</div>
+      </a>
+
+      <a href="freshwater-snails.html" class="fish-card">
+        <img class="fish-card-icon" src="https://static.wixstatic.com/media/c60676_4e9f42b27ad34b189d23d3a304d1a08d~mv2.jpg/v1/fill/w_225,h_225,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/c60676_4e9f42b27ad34b189d23d3a304d1a08d~mv2.jpg" alt="Snails" loading="lazy" />
+        <div class="fish-card-name">Snails</div>
+      </a>
+
+      <a href="misc-freshwater-algae-eaters.html" class="fish-card">
+        <img class="fish-card-icon" src="https://static.wixstatic.com/media/c60676_2c2d65807907468ba4f3bb13569dc577~mv2.jpg/v1/fill/w_225,h_225,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/c60676_2c2d65807907468ba4f3bb13569dc577~mv2.jpg" alt="Algae Eaters" loading="lazy" />
+        <div class="fish-card-name">Algae Eaters</div>
+      </a>
+
+    </div>
+
+    <div class="freshwater-cta fade-in">
+      <a href="fresh-water-fish.html" class="btn btn-primary">See Full Price List</a>
+      <span style="color:var(--muted); font-size:0.85rem">New arrivals every Tuesday &amp; Wednesday</span>
+    </div>
+  </div>
+</section>
+
+<!-- wave -->
+<div class="wave-divider" style="transform:scaleY(-1) translateY(2px)">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 30 Q180 60 360 30 Q540 0 720 30 Q900 60 1080 30 Q1260 0 1440 30 L1440 60 L0 60Z" fill="#041526"/>
+  </svg>
+</div>
+
+<!-- ══════════════════════════════════
+     SALTWATER NOTICE
+══════════════════════════════════ -->
+<section class="saltwater-notice" style="padding: 0 24px; margin: 60px auto; max-width:1200px;">
+  <div class="saltwater-banner fade-in">
+    <div class="saltwater-banner-text">
+      <div class="tag">Saltwater Inventory</div>
+      <h2>Saltwater Selection Varies</h2>
+      <p>
+        Our saltwater stock — fish, coral, invertebrates, and reef supplies — changes
+        <strong>every week</strong> based on direct imports from Indonesia, Vietnam, and Tonga.
+        Pricing and availability can shift quickly. For an accurate, up-to-date picture of what's
+        currently in the tanks, the best way is to <strong>give us a call</strong> or just come visit.
+      </p>
+    </div>
+    <div class="saltwater-banner-action">
+      <a href="tel:4082178069" class="phone-badge">
+        <div class="phone-icon">📞</div>
+        <div class="phone-info">
+          <div class="phone-label">Call for Saltwater Inventory</div>
+          <div class="phone-number">408.217.8069</div>
+        </div>
+      </a>
+      <a href="coral.html" class="btn btn-secondary btn-sm">Browse Coral →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     WHAT'S BUBBLING UP
+══════════════════════════════════ -->
+<section class="whats-new-section" id="whats-new">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-label">Latest Arrivals</div>
+      <h2 class="section-title">What's Bubbling Up </h2>
+      <p class="section-sub">We receive livestock shipments every Tuesday, Wednesday, and alternating Thursdays.</p>
+    </div>
+
+    <div class="arrivals-grid stagger-children">
+      <div class="arrival-card">
+        <div class="arrival-date">January 17, 2025</div>
+        <h3>New Plants In Stock</h3>
+        <p>Anubias Nana Ovalis, Anubias Heterophylla, Anubias Short and Sharp, Anubias Nana Bonsai, Cryptocoryne varieties, Rotala, Ludwigia, Java Fern, Vallisneria, and many more.</p>
+        <span class="arrival-tag tag-plant">Freshwater Plants</span>
+      </div>
+
+      <div class="arrival-card">
+        <div class="arrival-date">January 7, 2025</div>
+        <h3>New Saltwater Fish &amp; Inverts</h3>
+        <p>Flame Angel, Lemonpeel Angel, Blue Tang, Firefish Goby, Snowflake Clown (Captive Bred), Ocellaris Clown, Tailspot Blenny, Pistol Shrimp, and much more.</p>
+        <span class="arrival-tag tag-sw">Saltwater</span>
+      </div>
+
+      <div class="arrival-card">
+        <div class="arrival-date">December 9, 2024</div>
+        <h3>Saltwater Arrivals</h3>
+        <p>Tonga Wrasse, Pintail Wrasse, Flame Hawkfish, Green Mandarin Goby, Pinktail Trigger, Pacific Sailfin Tang, Tonga Leopard Wrasse, Royal Urchin, and more.</p>
+        <span class="arrival-tag tag-sw">Saltwater</span>
+      </div>
+
+      <div class="arrival-card">
+        <div class="arrival-date">November 28, 2024</div>
+        <h3>Nano Tank Ready to Go</h3>
+        <p>New nano tank complete with scape and livestock — ready today. A perfect same-day gift. Also: new UNS Foresta plant system with a greatly expanded plant selection.</p>
+        <span class="arrival-tag tag-fw">Freshwater</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     STORE / ABOUT
+══════════════════════════════════ -->
+<section class="store-section" id="about">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-label">Our Story</div>
+      <h2 class="section-title">About Clear Water Aquarium</h2>
+    </div>
+
+    <div class="store-grid">
+      <div class="store-text fade-in">
+        <p>
+          <strong>Hi, I'm Ed</strong> — owner and operator. I'm a fish enthusiast who turned my studies and hobby into a profession.
+          I previously managed a large fish store in the Sacramento area before relocating to the South Bay.
+        </p>
+        <p>
+          Clear Water Aquarium now lives in the former home of <strong>Tropical Fish International</strong>, a beloved store run by Irene for 30 years. We've 100% updated the space while honoring her legacy.
+        </p>
+        <p>
+          We have <strong>over 125 sq ft of coral flats</strong>, <strong>20+ saltwater fish tanks</strong>, and <strong>34+ freshwater tanks</strong>.
+          We stock freshwater fish, invertebrates, live plants, saltwater fish, coral, and dry goods — and we'll special order almost anything legal.
+        </p>
+        <p>
+          We excel at honest advice. If your water has ammonia, we won't sell you a fish until the issue is fixed — but we'll do everything we can to help you solve it.
+        </p>
+      </div>
+
+      <div class="fade-in">
+        <div class="hours-card">
+          <h3>🕐 Store Hours</h3>
+          <ul class="hours-list">
+            <li><span class="day">Monday</span>    <span class="time">10am – 5pm</span></li>
+            <li><span class="day">Tuesday</span>   <span class="time">10am – 5pm</span></li>
+            <li><span class="day">Wednesday</span> <span class="time">10am – 5pm</span></li>
+            <li><span class="day">Thursday</span>  <span class="time">10am – 5pm</span></li>
+            <li class="highlight"><span class="day">Friday</span>    <span class="time">9am – 7pm</span></li>
+            <li class="highlight"><span class="day">Saturday</span>  <span class="time">9am – 7pm</span></li>
+            <li class="highlight"><span class="day">Sunday</span>    <span class="time">9am – 7pm</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     CONTACT
+══════════════════════════════════ -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">Contact Us</h2>
+    </div>
+
+    <div class="contact-grid stagger-children">
+      <div class="contact-card">
+        <div class="icon">📍</div>
+        <div class="label">Address</div>
+        <div class="value"><a href="https://maps.google.com/?q=1080+Saratoga+Ave+Ste+11+San+Jose+CA+95129" target="_blank" rel="noopener" class="contact-link">1080 Saratoga Ave. Ste 11<br>San Jose, CA 95129</a></div>
+      </div>
+      <div class="contact-card">
+        <div class="icon">📞</div>
+        <div class="label">Phone</div>
+        <div class="value"><a href="tel:4082178069">408.217.8069</a></div>
+      </div>
+      <div class="contact-card">
+        <div class="icon">✉️</div>
+        <div class="label">Email</div>
+        <div class="value"><a href="https://mail.google.com/mail/?view=cm&to=clearwateraquariumca@gmail.com" target="_blank" rel="noopener">clearwateraquariumca@gmail.com</a></div>
+      </div>
+      <div class="contact-card">
+        <div class="icon">📘</div>
+        <div class="label">Facebook</div>
+        <div class="value"><a href="https://www.facebook.com/ClearWaterAquariumCA/" target="_blank" rel="noopener">ClearWaterAquariumCA</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Clear Water Aquarium · 1080 Saratoga Ave. Ste 11, San Jose CA 95129 ·
+    <a href="tel:4082178069">408.217.8069</a>
+  </p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+node_modules/
+_deploy/
+*.txt
+scrape.js
+scrape-coral.js
+scrape-coral2.js
+download-images.js
+package-lock.json

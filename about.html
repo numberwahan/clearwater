@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — Clear Water Aquarium</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .page-hero {
+      padding: 80px 24px 60px;
+      background: linear-gradient(180deg,#020d1a 0%,#041830 60%,#071e3a 100%);
+      position: relative; overflow: hidden; text-align: center; min-height: 280px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .page-hero canvas { position:absolute;inset:0;width:100%;height:100%;pointer-events:none; }
+    .page-hero-content { position:relative;z-index:2;max-width:700px;margin:0 auto; }
+    .page-section { padding:72px 24px; background:linear-gradient(180deg,#041526 0%,#05101f 100%); }
+    .page-section + .page-section { background:linear-gradient(180deg,#05101f 0%,#041526 100%); }
+    .content-card {
+      background:var(--glass); border:1px solid var(--glass-b); border-radius:var(--radius);
+      padding:32px; margin-bottom:20px;
+    }
+    .content-card h2 { font-family:'Playfair Display',serif; font-size:1.5rem; margin-bottom:14px; }
+    .content-card h3 { font-size:1.1rem; font-weight:700; margin-bottom:10px; color:var(--cyan); }
+    .content-card p  { color:var(--muted); line-height:1.8; margin-bottom:12px; }
+    .content-card p:last-child { margin-bottom:0; }
+    .content-card a  { color:var(--cyan); }
+    .product-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+      gap:16px; margin-top:36px;
+    }
+    .product-card {
+      background:var(--glass); border:1px solid var(--glass-b); border-radius:14px;
+      overflow:hidden; transition:transform 0.2s,box-shadow 0.2s,border-color 0.2s;
+    }
+    .product-card:hover {
+      transform:translateY(-5px);
+      box-shadow:0 12px 32px rgba(0,180,216,0.18);
+      border-color:rgba(0,180,216,0.35);
+    }
+    .product-card img { width:100%; aspect-ratio:1; object-fit:cover; display:block; }
+    .product-card-body { padding:12px; }
+    .product-card-name { font-size:0.82rem; font-weight:600; line-height:1.3; }
+    .product-card-price { font-size:0.75rem; color:var(--teal); margin-top:4px; font-weight:500; }
+    .price-note-bar {
+      background:rgba(255,209,102,0.08); border:1px solid rgba(255,209,102,0.2);
+      border-radius:12px; padding:14px 20px; margin-bottom:32px;
+      color:var(--muted); font-size:0.875rem;
+    }
+    .price-note-bar strong { color:var(--gold); }
+    .info-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; margin-top:32px; }
+    .info-card {
+      background:var(--glass); border:1px solid var(--glass-b);
+      border-radius:var(--radius); padding:28px;
+    }
+    .info-card h3 { font-size:1.05rem; font-weight:700; color:var(--cyan); margin-bottom:10px; }
+    .info-card p { color:var(--muted); font-size:0.9rem; line-height:1.7; }
+  </style>
+</head>
+<body>
+<nav id="main-nav">
+  <a href="index.html" class="nav-logo">
+    <img src="logo.png" alt="Clear Water Aquarium" />
+  </a>
+  <ul class="nav-links">
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="the-store.html">The Store</a></li>
+    <li><a href="fresh-water-fish.html">Freshwater Fish</a></li>
+    <li><a href="coral.html">Coral</a></li>
+    <li><a href="drygoods.html">Dry Goods</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="distributors.html">Distributors</a></li>
+    <li><a href="index.html#contact" class="cta">Contact Us</a></li>
+  </ul>
+  <div class="theme-toggle">
+    <label class="toggle-switch" title="Toggle light/dark mode">
+      <input type="checkbox" id="theme-toggle-input" />
+      <div class="toggle-track"></div>
+      <div class="toggle-knob"></div>
+      <span class="toggle-icon-moon">🌙</span>
+      <span class="toggle-icon-sun">☀️</span>
+    </label>
+  </div>
+  <button class="nav-hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="nav-mobile">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="the-store.html">The Store</a>
+  <a href="fresh-water-fish.html">Freshwater Fish</a>
+  <a href="coral.html">Coral</a>
+  <a href="drygoods.html">Dry Goods</a>
+  <a href="projects.html">Projects</a>
+  <a href="distributors.html">Distributors</a>
+  <a href="index.html#contact" class="cta">Contact Us</a>
+</div>
+<div class="hours-strip" style="margin-top:68px;">
+  <span class="hs-label">🕐 Store Hours</span>
+  <span class="hs-sep">|</span>
+  <span><span class="hs-day">Mon–Thu</span>&nbsp;10am – 5pm</span>
+  <span class="hs-sep">|</span>
+  <span><span class="hs-day">Fri–Sun</span>&nbsp;9am – 7pm</span>
+  <span class="hs-sep">|</span>
+  <span class="hs-phone"><a href="tel:4082178069">📞 408.217.8069</a></span>
+</div>
+
+<div class="page-hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="light-rays">
+    <div class="ray"></div><div class="ray"></div><div class="ray"></div>
+    <div class="ray"></div><div class="ray"></div>
+  </div>
+  <div class="seaweed-layer"></div>
+  <div class="page-hero-content">
+    <h1 class="hero-title" style="font-size:clamp(2rem,5vw,3.5rem)">About Us</h1>
+    <p class="hero-sub">Fish fanatics to the core — and we care.</p>
+  </div>
+</div>
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 30 Q180 0 360 30 Q540 60 720 30 Q900 0 1080 30 Q1260 60 1440 30 L1440 60 L0 60Z" fill="#041526"/>
+  </svg>
+</div>
+<section class="page-section">
+  <div class="container">
+    <div class="fade-in" style="max-width:800px;margin:0 auto">
+      <div class="section-label">Who We Are</div>
+      <h2 class="section-title">We're not new to the scene.</h2>
+      <div class="content-card" style="margin-top:32px">
+        <p>We are new to the area but not new to the scene — with years and years of retail fish management,
+           service, and aquaculture experience. We're fish fanatics to the core and we care.</p>
+        <p>Our store caters to <strong>freshwater fish</strong>, freshwater invertebrates, freshwater live plants,
+           <strong>saltwater fish</strong>, saltwater coral (very large selection), and dry goods.
+           If we don't have it in stock, we'll order it for you.</p>
+        <p>For weekly updates and pictures, visit us on Facebook:
+           <a href="https://www.facebook.com/ClearWaterAquariumCA/" target="_blank" rel="noopener">ClearWaterAquariumCA</a></p>
+      </div>
+    </div>
+    <div class="info-grid fade-in" style="margin-top:48px">
+      <div class="info-card">
+        <h3>🕐 Hours</h3>
+        <p>Monday – Thursday: 10am – 5pm<br>Friday – Sunday: 9am – 7pm</p>
+      </div>
+      <div class="info-card">
+        <h3>📍 Location</h3>
+        <p>1080 Saratoga Ave. Ste 11<br>San Jose, CA 95129</p>
+      </div>
+      <div class="info-card">
+        <h3>📞 Contact</h3>
+        <p><a href="tel:4082178069">408.217.8069</a><br>
+           <a href="mailto:clearwateraquariumca@gmail.com">clearwateraquariumca@gmail.com</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Clear Water Aquarium · 1080 Saratoga Ave. Ste 11, San Jose CA 95129 ·
+    <a href="tel:4082178069">408.217.8069</a>
+  </p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
