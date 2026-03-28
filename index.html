@@ -24,6 +24,7 @@
     <li><a href="drygoods.html">Dry Goods</a></li>
     <li><a href="projects.html">Projects</a></li>
     <li><a href="distributors.html">Distributors</a></li>
+    <li><a href="/admin/" class="nav-admin" title="Admin Login">&#128274;</a></li>
     <li><a href="#contact" class="cta">Contact Us</a></li>
   </ul>
 
@@ -51,6 +52,7 @@
   <a href="drygoods.html">Dry Goods</a>
   <a href="projects.html">Projects</a>
   <a href="distributors.html">Distributors</a>
+  <a href="/admin/">Admin</a>
   <a href="#contact" class="cta">Contact Us</a>
 </div>
 
@@ -263,35 +265,41 @@
       <p class="section-sub">We receive livestock shipments every Tuesday, Wednesday, and alternating Thursdays.</p>
     </div>
 
-    <div class="arrivals-grid stagger-children">
-      <div class="arrival-card">
-        <div class="arrival-date">January 17, 2025</div>
-        <h3>New Plants In Stock</h3>
-        <p>Anubias Nana Ovalis, Anubias Heterophylla, Anubias Short and Sharp, Anubias Nana Bonsai, Cryptocoryne varieties, Rotala, Ludwigia, Java Fern, Vallisneria, and many more.</p>
-        <span class="arrival-tag tag-plant">Freshwater Plants</span>
-      </div>
-
-      <div class="arrival-card">
-        <div class="arrival-date">January 7, 2025</div>
-        <h3>New Saltwater Fish &amp; Inverts</h3>
-        <p>Flame Angel, Lemonpeel Angel, Blue Tang, Firefish Goby, Snowflake Clown (Captive Bred), Ocellaris Clown, Tailspot Blenny, Pistol Shrimp, and much more.</p>
-        <span class="arrival-tag tag-sw">Saltwater</span>
-      </div>
-
-      <div class="arrival-card">
-        <div class="arrival-date">December 9, 2024</div>
-        <h3>Saltwater Arrivals</h3>
-        <p>Tonga Wrasse, Pintail Wrasse, Flame Hawkfish, Green Mandarin Goby, Pinktail Trigger, Pacific Sailfin Tang, Tonga Leopard Wrasse, Royal Urchin, and more.</p>
-        <span class="arrival-tag tag-sw">Saltwater</span>
-      </div>
-
-      <div class="arrival-card">
-        <div class="arrival-date">November 28, 2024</div>
-        <h3>Nano Tank Ready to Go</h3>
-        <p>New nano tank complete with scape and livestock — ready today. A perfect same-day gift. Also: new UNS Foresta plant system with a greatly expanded plant selection.</p>
-        <span class="arrival-tag tag-fw">Freshwater</span>
-      </div>
+    <div class="arrivals-grid stagger-children" id="posts-container">
+      <!-- Posts loaded dynamically from posts.json -->
     </div>
+    <script>
+    (function() {
+      function tagClass(tag) {
+        if (!tag) return 'tag-fw';
+        const t = tag.toLowerCase();
+        if (t.includes('salt')) return 'tag-sw';
+        if (t.includes('coral')) return 'tag-sw';
+        if (t.includes('plant')) return 'tag-plant';
+        return 'tag-fw';
+      }
+      function formatDate(str) {
+        if (!str) return '';
+        const d = new Date(str + 'T12:00:00');
+        return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+      }
+      fetch('/api/posts')
+        .then(r => r.json())
+        .then(posts => {
+          const container = document.getElementById('posts-container');
+          if (!posts.length) return;
+          container.innerHTML = posts.slice(0, 4).map(p => `
+            <div class="arrival-card">
+              ${p.image ? `<img src="${p.image}" alt="${p.title}" style="width:100%;border-radius:10px;margin-bottom:14px;object-fit:cover;max-height:160px">` : ''}
+              <div class="arrival-date">${formatDate(p.date)}</div>
+              <h3>${p.title}</h3>
+              <p>${p.content}</p>
+              <span class="arrival-tag ${tagClass(p.tag)}">${p.tag}</span>
+            </div>`).join('');
+        })
+        .catch(() => {});
+    })();
+    </script>
   </div>
 </section>
 

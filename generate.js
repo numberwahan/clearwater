@@ -33,6 +33,7 @@ function nav(activePage = '') {
   </a>
   <ul class="nav-links">
     ${items}
+    <li><a href="/admin/" class="nav-admin" title="Admin Login">&#128274;</a></li>
     <li><a href="index.html#contact" class="cta">Contact Us</a></li>
   </ul>
   <div class="theme-toggle">
@@ -51,6 +52,7 @@ function nav(activePage = '') {
 <div class="nav-mobile">
   <a href="index.html">Home</a>
 ${mobileLinks}
+  <a href="/admin/">Admin</a>
   <a href="index.html#contact" class="cta">Contact Us</a>
 </div>`;
 }

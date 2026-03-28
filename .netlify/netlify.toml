@@ -1,14 +1,13 @@
+functionsDirectory = "/Users/eitanlitvin/clearwater/netlify/functions"
+functionsDirectoryOrigin = "config-v1"
 plugins = []
 headers = []
 redirects = []
 
-[functions]
-
-[functions."*"]
-
 [build]
-publish = "/Users/eitanlitvin/clearwater"
-publishOrigin = "default"
+publish = "/Users/eitanlitvin/clearwater/_deploy"
+publishOrigin = "config"
+functions = "/Users/eitanlitvin/clearwater/netlify/functions"
 
 [build.environment]
 
@@ -23,3 +22,7 @@ publishOrigin = "default"
 [build.processing.js]
 
 [build.services]
+
+[functions]
+
+[functions."*"]

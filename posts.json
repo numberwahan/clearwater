@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "title": "New Plants In Stock",
+    "date": "2025-01-17",
+    "tag": "Freshwater Plants",
+    "content": "Anubias Nana Ovalis, Anubias Heterophylla, Anubias Short and Sharp, Anubias Nana Bonsai, Cryptocoryne varieties, Rotala, Ludwigia, Java Fern, Vallisneria, and many more.",
+    "image": null,
+    "createdAt": "2025-01-17T12:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "title": "New Saltwater Fish & Inverts",
+    "date": "2025-01-07",
+    "tag": "Saltwater",
+    "content": "Flame Angel, Lemonpeel Angel, Blue Tang, Firefish Goby, Snowflake Clown (Captive Bred), Ocellaris Clown, Tailspot Blenny, Pistol Shrimp, and much more.",
+    "image": null,
+    "createdAt": "2025-01-07T12:00:00.000Z"
+  },
+  {
+    "id": 3,
+    "title": "Saltwater Arrivals",
+    "date": "2024-12-09",
+    "tag": "Saltwater",
+    "content": "Tonga Wrasse, Pintail Wrasse, Flame Hawkfish, Green Mandarin Goby, Pinktail Trigger, Pacific Sailfin Tang, Tonga Leopard Wrasse, Royal Urchin, and more.",
+    "image": null,
+    "createdAt": "2024-12-09T12:00:00.000Z"
+  },
+  {
+    "id": 4,
+    "title": "Nano Tank Ready to Go",
+    "date": "2024-11-28",
+    "tag": "Freshwater",
+    "content": "New nano tank complete with scape and livestock — ready today. A perfect same-day gift. Also: new UNS Foresta plant system with a greatly expanded plant selection.",
+    "image": null,
+    "createdAt": "2024-11-28T12:00:00.000Z"
+  }
+]

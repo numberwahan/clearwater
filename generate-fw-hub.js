@@ -132,6 +132,7 @@ const html = `<!DOCTYPE html>
     <li><a href="drygoods.html">Dry Goods</a></li>
     <li><a href="projects.html">Projects</a></li>
     <li><a href="distributors.html">Distributors</a></li>
+    <li><a href="/admin/" class="nav-admin" title="Admin Login">&#128274;</a></li>
     <li><a href="index.html#contact" class="cta">Contact Us</a></li>
   </ul>
   <div class="theme-toggle">
@@ -156,6 +157,7 @@ const html = `<!DOCTYPE html>
   <a href="drygoods.html">Dry Goods</a>
   <a href="projects.html">Projects</a>
   <a href="distributors.html">Distributors</a>
+  <a href="/admin/">Admin</a>
   <a href="index.html#contact" class="cta">Contact Us</a>
 </div>
 

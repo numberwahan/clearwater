@@ -173,6 +173,14 @@ nav.scrolled { background: rgba(5, 16, 31, 0.95); }
 }
 .nav-links a:hover { color: var(--light); background: var(--glass); }
 .nav-links a.active,
+.nav-links a.nav-admin {
+  color: var(--muted);
+  font-size: 1rem;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: color 0.2s, background 0.2s;
+}
+.nav-links a.nav-admin:hover { color: var(--cyan); background: rgba(0,180,216,0.08); }
 .nav-links a.cta {
   color: var(--deep);
   background: var(--cyan);
